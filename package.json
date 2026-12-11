@@ -1,0 +1,77 @@
+{
+  "name": "n8n-nodes-gainflow",
+  "version": "0.3.0",
+  "description": "Official n8n community nodes for Gainflow (brand & styleguide lookup, KYB/MCC audits, web scraping, site maps, crawls, batches, web search, website monitoring, and HMAC-verified triggers)",
+  "license": "MIT",
+  "homepage": "https://docs.gainflow.ai/sdks/n8n",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gainflow-ai/n8n-nodes-gainflow.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gainflow-ai/n8n-nodes-gainflow/issues"
+  },
+  "author": {
+    "name": "Gainflow",
+    "email": "hello@gainflow.ai"
+  },
+  "keywords": [
+    "n8n-community-node-package",
+    "gainflow",
+    "web-scraping",
+    "crawl",
+    "brand-lookup",
+    "kyb",
+    "mcc",
+    "monitoring"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/GainflowApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Gainflow/Gainflow.node.js",
+      "dist/nodes/GainflowTrigger/GainflowTrigger.node.js"
+    ]
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && tsx scripts/copy-assets.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint . --config eslint.config.ts --max-warnings 0",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm run build"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@eslint/json": "^0.11.0",
+    "@n8n/eslint-plugin-community-nodes": "1.5.0",
+    "@types/node": "22.15.29",
+    "eslint": "9.29.0",
+    "jiti": "^2.4.0",
+    "jsonc-eslint-parser": "^2.4.1",
+    "n8n-workflow": "3.4.2",
+    "tsx": "4.20.6",
+    "typescript": "5.8.3",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "5.1.2",
+    "zod": "3.25.76"
+  },
+  "packageManager": "pnpm@9.15.0"
+}
