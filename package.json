@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-gainflow",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Official n8n community nodes for Gainflow (brand & styleguide lookup, KYB/MCC audits, web scraping, site maps, crawls, batches, web search, website monitoring, and HMAC-verified triggers)",
   "license": "MIT",
   "homepage": "https://docs.gainflow.ai/sdks/n8n",

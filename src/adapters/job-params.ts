@@ -107,6 +107,8 @@ export function buildBatchRequestFromParams(
     proxy: enumParam(ctx, "proxy", itemIndex, PROXY_MODES) ?? "auto",
     maxAgeSec: numParam(ctx, "maxAgeSec", itemIndex),
     zdr: boolParam(ctx, "zdr", itemIndex, false),
+    changeTracking: boolParam(ctx, "changeTracking", itemIndex, false),
+    changeTrackingTag: optStrParam(ctx, "changeTrackingTag", itemIndex),
     webhookId: optStrParam(ctx, "webhookId", itemIndex),
   })
 }

@@ -1,5 +1,5 @@
 import type { INodeProperties } from "n8n-workflow"
-import { proxyOptions } from "./shared-fields.ts"
+import { changeTrackingFields, proxyOptions } from "./shared-fields.ts"
 
 const showScrape = { show: { resource: ["scrape"], operation: ["scrapeUrl"] } }
 
@@ -125,6 +125,7 @@ export const scrapeFields: INodeProperties[] = [
     displayOptions: showScrape,
     options: [
       { name: "Auto", value: "auto" },
+      { name: "Enhanced (Charts & Tables)", value: "enhanced" },
       { name: "Force", value: "force" },
       { name: "Off", value: "off" },
     ],
@@ -177,4 +178,5 @@ export const scrapeFields: INodeProperties[] = [
     description:
       "Whether to skip persisting request payloads and caches. Requires Scale or Enterprise plan (or always-on ZDR).",
   },
+  ...changeTrackingFields("scrape", "scrapeUrl"),
 ]

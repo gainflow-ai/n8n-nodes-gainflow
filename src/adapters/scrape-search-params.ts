@@ -39,6 +39,8 @@ export function buildScrapeOperationRequest(
     maxAgeSec: numParam(ctx, "maxAgeSec", itemIndex),
     renderJs: boolParam(ctx, "renderJs", itemIndex, false),
     zdr: boolParam(ctx, "zdr", itemIndex, false),
+    changeTracking: boolParam(ctx, "changeTracking", itemIndex, false),
+    changeTrackingTag: optStrParam(ctx, "changeTrackingTag", itemIndex),
   })
 }
 

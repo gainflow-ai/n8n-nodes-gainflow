@@ -1,5 +1,6 @@
 import type { INodeProperties } from "n8n-workflow"
 import {
+  changeTrackingFields,
   COUNTRY_DESCRIPTION,
   pagingFields,
   proxyOptions,
@@ -125,6 +126,7 @@ export const batchFields: INodeProperties[] = [
     description:
       "Whether to skip saving this batch's pages and caches. Requires the Scale or Enterprise plan (or always-on ZDR).",
   },
+  ...changeTrackingFields("batch", "create"),
   {
     displayName: "Webhook ID",
     name: "webhookId",

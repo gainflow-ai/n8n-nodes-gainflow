@@ -1,4 +1,8 @@
 import {
+  type ChangeTrackingInput,
+  parseChangeTracking,
+} from "./change-tracking.ts"
+import {
   type HttpOperationRequest,
   parseOptionalCountry,
   parsePublicHttpUrl,
@@ -19,7 +23,7 @@ export interface ScrapeParsePair {
   readonly selector: string
 }
 
-export interface ScrapeUrlInput {
+export interface ScrapeUrlInput extends ChangeTrackingInput {
   readonly url: string
   readonly formats?: readonly string[] | undefined
   readonly onlyMainContent?: boolean | undefined
@@ -27,7 +31,7 @@ export interface ScrapeUrlInput {
   readonly parse?: readonly ScrapeParsePair[] | undefined
   readonly extractPrompt?: string | undefined
   readonly extractSchemaJson?: string | undefined
-  readonly ocr?: "auto" | "force" | "off" | undefined
+  readonly ocr?: "auto" | "enhanced" | "force" | "off" | undefined
   readonly proxy?: "auto" | "basic" | "stealth" | undefined
   readonly country?: string | undefined
   readonly maxAgeSec?: number | undefined
@@ -75,6 +79,8 @@ export function buildScrapeUrlRequest(
     input.extractSchemaJson
   )
   if (!extract.ok) return extract
+  const changeTracking = parseChangeTracking(input)
+  if (!changeTracking.ok) return changeTracking
 
   const parseMap: JsonObject = {}
   for (const pair of input.parse ?? []) {
@@ -109,6 +115,7 @@ export function buildScrapeUrlRequest(
       : {}),
     ...(input.renderJs !== undefined ? { render_js: input.renderJs } : {}),
     ...(input.zdr !== undefined ? { zdr: input.zdr } : {}),
+    ...changeTracking.value,
   }
   return ok({ method: "POST", path: "/v1/scrape", body })
 }

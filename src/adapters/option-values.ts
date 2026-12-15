@@ -1,5 +1,5 @@
 // Allowed values of the node's option dropdowns, read back from n8n.
-export const OCR_MODES = ["auto", "force", "off"] as const
+export const OCR_MODES = ["auto", "enhanced", "force", "off"] as const
 export const PROXY_MODES = ["auto", "basic", "stealth"] as const
 export const SEARCH_CATEGORIES = [
   "news",
