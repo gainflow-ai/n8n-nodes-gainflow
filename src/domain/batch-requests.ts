@@ -1,3 +1,7 @@
+import {
+  type ChangeTrackingInput,
+  parseChangeTracking,
+} from "./change-tracking.ts"
 import { buildPagedGetRequest, type PageInput } from "./paged-get-request.ts"
 import {
   type HttpOperationRequest,
@@ -22,7 +26,7 @@ import {
 export const BATCH_MAX_URLS = 1_000
 export const BATCH_FORMATS = ["markdown", "html", "raw_html", "links"] as const
 
-export interface BatchCreateInput {
+export interface BatchCreateInput extends ChangeTrackingInput {
   readonly urls: string | readonly string[]
   readonly formats?: readonly string[] | undefined
   readonly onlyMainContent?: boolean | undefined
@@ -69,6 +73,8 @@ export function buildBatchCreateRequest(
   if (!webhookId.ok) return webhookId
   const maxAge = parseBoundedInt(input.maxAgeSec, "Max cache age", 0, 604_800)
   if (!maxAge.ok) return maxAge
+  const changeTracking = parseChangeTracking(input)
+  if (!changeTracking.ok) return changeTracking
 
   const body: JsonObject = {
     urls: urls.value,
@@ -80,6 +86,7 @@ export function buildBatchCreateRequest(
     ...(input.proxy ? { proxy: input.proxy } : {}),
     ...(maxAge.value !== undefined ? { max_age_sec: maxAge.value } : {}),
     ...(input.zdr !== undefined ? { zdr: input.zdr } : {}),
+    ...changeTracking.value,
     ...(webhookId.value ? { webhook_id: webhookId.value } : {}),
   }
   return ok({ method: "POST", path: "/v1/batches", body })

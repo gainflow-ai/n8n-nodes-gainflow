@@ -37,6 +37,40 @@ export const proxyOptions: INodePropertyOptions[] = [
 
 export const COUNTRY_DESCRIPTION = "Optional ISO-3166-1 alpha-2 country code."
 
+/** Compare With Last Read and its History Tag, shown once the switch is on. */
+export function changeTrackingFields(
+  resource: string,
+  ...operations: string[]
+): INodeProperties[] {
+  return [
+    {
+      displayName: "Compare With Last Read",
+      name: "changeTracking",
+      type: "boolean",
+      default: false,
+      displayOptions: showFor(resource, ...operations),
+      description:
+        "Whether to say what changed on the page since your last read of it. Returns change_tracking with a status (new, changed, unchanged or unavailable) and the changed lines, at no extra credits. Always reads the page again.",
+    },
+    {
+      displayName: "History Tag",
+      name: "changeTrackingTag",
+      type: "string",
+      default: "",
+      placeholder: "weekly-report",
+      displayOptions: {
+        show: {
+          resource: [resource],
+          operation: operations,
+          changeTracking: [true],
+        },
+      },
+      description:
+        "Optional name of a separate history, so two workflows that read the same page do not use up each other's changes",
+    },
+  ]
+}
+
 /** Return All, Limit and Cursor for the operations that list rows. */
 export function pagingFields(
   resource: string,

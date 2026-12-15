@@ -55,6 +55,8 @@ Marked `usableAsTool: true` so it can also be attached directly to n8n AI Agent 
 
 **Proxy Mode.** Scrape, Crawl, Batch and Monitor offer Auto, Basic and Complex. Auto picks the right mode for each page. Complex is for pages that need a full browser and costs 2 credits a page (it sends `proxy: "stealth"` to the API).
 
+**Compare With Last Read.** Scrape > Scrape URL and Batch > Create can say what changed on a page since your last read of it, at no extra credits. The answer carries `change_tracking` with a `status` (`new`, `changed`, `unchanged` or `unavailable`) and a line-by-line `diff`: on a scrape in `data.change_tracking`, on a batch in each item's `result.change_tracking`. Put an IF node on the status to go on only when something changed. A **History Tag** keeps a separate history, so two workflows that read the same page do not use up each other's changes.
+
 **Returning lists.** Batch > Get, Crawl > Get and Monitor > Get Many / Get Events accept **Return All** (follows the API cursor and merges every page into one item) or a **Limit** of 1 to 100 with an optional **Cursor** from the previous answer's `next_cursor`.
 
 **Webhook ID.** Monitor > Create, Crawl > Start and Batch > Create take an optional Gainflow webhook UUID to notify when the job finishes or the page changes. The **Gainflow Trigger** node below registers one for you.

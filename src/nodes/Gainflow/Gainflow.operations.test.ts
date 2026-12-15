@@ -263,6 +263,56 @@ describe("Gainflow node operations", () => {
     expect(calls[1]?.query).toEqual({ limit: "100", cursor: "c2" })
   })
 
+  it("compares with the last read only when the switch is on", async () => {
+    const sent = async (params: Record<string, unknown>) => {
+      const { port, calls } = recordingPort()
+      const res = await executeOperation(reader(params), 0, port)
+      return { res, value: calls[0]?.body?.["change_tracking"] }
+    }
+    const scrape = {
+      resource: "scrape",
+      operation: "scrapeUrl",
+      url: "https://gainflow.ai/pricing",
+    }
+    const batch = {
+      resource: "batch",
+      operation: "create",
+      urls: "https://gainflow.ai/pricing",
+    }
+    for (const base of [scrape, batch]) {
+      expect((await sent(base)).value).toBeUndefined()
+      expect((await sent({ ...base, changeTracking: true })).value).toBe(true)
+      expect(
+        (
+          await sent({
+            ...base,
+            changeTracking: true,
+            changeTrackingTag: " weekly ",
+          })
+        ).value
+      ).toEqual({ tag: "weekly" })
+      // A tag left from before the switch was turned off does nothing.
+      expect(
+        (await sent({ ...base, changeTrackingTag: "weekly" })).value
+      ).toBeUndefined()
+      const bad = await sent({
+        ...base,
+        changeTracking: true,
+        changeTrackingTag: "not a tag",
+      })
+      expect(bad.res.ok).toBe(false)
+      expect(bad.value).toBeUndefined()
+    }
+    for (const resource of ["scrape", "batch"]) {
+      const tag = properties.find(
+        (p) =>
+          p.name === "changeTrackingTag" &&
+          p.displayOptions?.show?.["resource"]?.includes(resource)
+      )
+      expect(tag?.displayOptions?.show?.["changeTracking"]).toEqual([true])
+    }
+  })
+
   it("keeps the other fields of a batch when returning all items", async () => {
     const pages: Record<string, unknown> = {
       first: {
