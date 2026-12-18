@@ -1,6 +1,10 @@
 # n8n-nodes-gainflow
 
-Official n8n community nodes for [Gainflow](https://gainflow.ai): brand & styleguide extraction (including `DESIGN.md`), merchant KYB/MCC audits, web scraping to Markdown or structured JSON, site maps, multi-page crawls, batch scraping, web search, recurring URL monitoring, a credit balance check, and HMAC-SHA256 verified webhook triggers.
+n8n community nodes for [Gainflow](https://gainflow.ai), the web data API for AI agents and automations. Scrape any page or PDF to Markdown or structured JSON, search the web, map and crawl sites, scrape lists of URLs in batches, watch pages for changes, and look up a company's brand kit (logos, colors, fonts, `DESIGN.md`) with a KYB audit (MCC, NAICS, SIC). Includes a credit balance check and HMAC-SHA256 verified webhook triggers.
+
+- **Docs:** https://docs.gainflow.ai/sdks/n8n
+- **API key:** https://app.gainflow.ai/api-keys (1,000 free credits a month)
+- **Full reference for AI agents:** https://gainflow.ai/llms-full.txt
 
 ## Installation
 

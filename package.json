@@ -1,9 +1,29 @@
 {
   "name": "n8n-nodes-gainflow",
-  "version": "0.4.0",
-  "description": "Official n8n community nodes for Gainflow (brand & styleguide lookup, KYB/MCC audits, web scraping, site maps, crawls, batches, web search, website monitoring, and HMAC-verified triggers)",
+  "version": "0.4.1",
+  "description": "n8n community nodes for Gainflow: scrape any page or PDF to Markdown or JSON, search the web, map and crawl sites, batch scrape, monitor pages with webhook triggers, and look up brand kits with KYB.",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "gainflow",
+    "automation",
+    "ai-agents",
+    "web-scraping",
+    "web-search",
+    "crawler",
+    "markdown",
+    "website-monitoring",
+    "brand-api",
+    "kyb"
+  ],
   "license": "MIT",
   "homepage": "https://docs.gainflow.ai/sdks/n8n",
+  "author": {
+    "name": "Gainflow",
+    "email": "hello@gainflow.ai"
+  },
+  "llms": "https://gainflow.ai/llms.txt",
+  "llmsFull": "https://gainflow.ai/llms-full.txt",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/gainflow-ai/n8n-nodes-gainflow.git"
@@ -11,20 +31,6 @@
   "bugs": {
     "url": "https://github.com/gainflow-ai/n8n-nodes-gainflow/issues"
   },
-  "author": {
-    "name": "Gainflow",
-    "email": "hello@gainflow.ai"
-  },
-  "keywords": [
-    "n8n-community-node-package",
-    "gainflow",
-    "web-scraping",
-    "crawl",
-    "brand-lookup",
-    "kyb",
-    "mcc",
-    "monitoring"
-  ],
   "publishConfig": {
     "access": "public"
   },
