@@ -73,6 +73,8 @@ Receives signed webhook events (`monitor.changed`, `batch.completed`, `crawl.com
 - **Manual Signing Secret Mode**: **Gainflow API** credentials are optional (`required: false`). You can paste an existing `whsec_*` secret into **Signing Secret** without attaching API credentials.
 - **HMAC-SHA256 Verification**: Validates `X-Gainflow-Signature` (`t=<unix_sec>,v1=<hex>`) against `${timestamp}.${rawBody}` using the full `whsec_*` secret in constant time (`timingSafeEqual`) and returns HTTP `401` on invalid or expired signatures.
 
+For a price alert workflow, [preview a competitor pricing monitor](https://gainflow.ai/monitors/competitor-pricing) and [check the webhook payload](https://docs.gainflow.ai/guides/price-change-webhook) before connecting the trigger to Slack. For a one-time extraction, [compare sample PDF tables with their Markdown output](https://gainflow.ai/tools/pdf-to-markdown) and [check when to use OCR](https://docs.gainflow.ai/guides/pdf-to-markdown).
+
 ## Development
 
 ```bash
