@@ -23,7 +23,7 @@ import {
   validationError,
 } from "./result.ts"
 
-export const BATCH_MAX_URLS = 1_000
+export const BATCH_MAX_URLS = 10_000
 export const BATCH_FORMATS = ["markdown", "html", "raw_html", "links"] as const
 
 export interface BatchCreateInput extends ChangeTrackingInput {

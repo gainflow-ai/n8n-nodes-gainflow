@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-gainflow",
-  "version": "0.4.1",
-  "description": "n8n community nodes for Gainflow: scrape any page or PDF to Markdown or JSON, search the web, map and crawl sites, batch scrape, monitor pages with webhook triggers, and look up brand kits with KYB.",
+  "version": "0.4.2",
+  "description": "n8n community nodes for Gainflow, the web data API for AI agents: scrape any page or PDF to Markdown or JSON, search the web, map and crawl sites, batch scrape, monitor pages with webhook triggers, and look up brand kits with KYB.",
   "keywords": [
     "n8n-community-node-package",
     "n8n",

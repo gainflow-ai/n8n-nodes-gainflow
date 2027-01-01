@@ -29,7 +29,7 @@ export const batchOperations: INodeProperties[] = [
         name: "Create",
         value: "create",
         description:
-          "Scrapes up to 1,000 URLs in one background job. Returns a batch ID to check later",
+          "Scrapes up to 10,000 URLs in one background job (1,000 on Free). Returns a batch ID to check later",
         action: "Create a batch",
       },
       {
@@ -55,7 +55,7 @@ export const batchFields: INodeProperties[] = [
     placeholder: "https://gainflow.ai/pricing\nhttps://docs.gainflow.ai",
     displayOptions: showCreate,
     description:
-      "Public http:// or https:// URLs to scrape, one per line (up to 1,000).",
+      "Public http:// or https:// URLs to scrape, one per line (up to 10,000 on paid plans, 1,000 on Free).",
   },
   {
     displayName: "Batch ID",

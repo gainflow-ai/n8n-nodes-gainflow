@@ -194,7 +194,7 @@ describe("batch requests", () => {
     expect(buildBatchCreateRequest({ urls: "  \n " }).ok).toBe(false)
     expect(buildBatchCreateRequest({ urls: "gainflow.ai" }).ok).toBe(false)
     const tooMany = Array.from(
-      { length: 1001 },
+      { length: 10_001 },
       (_, i) => `https://gainflow.ai/p${i}`
     )
     expect(buildBatchCreateRequest({ urls: tooMany }).ok).toBe(false)
